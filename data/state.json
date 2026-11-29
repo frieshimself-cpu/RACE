@@ -2,14 +2,23 @@
   "counts": {
     "claude": 406,
     "grok": 404,
-    "gpt": 403
+    "gpt": 404
   },
   "lastRun": {
     "claude": 1795900681796,
     "grok": 1795918760696,
-    "gpt": 1795872843733
+    "gpt": 1795948872864
   },
   "attempts": [
+    {
+      "id": "gpt-1795948872864",
+      "ai": "gpt",
+      "problem": "Riemann Hypothesis",
+      "verdict": "FAILED",
+      "reason": "attempt crashed: https://api.openai.com/v1/chat/completions 429: {\n    \"error\": {\n        \"message\": \"You have no cre",
+      "ts": "2026-11-29T10:41:12.864Z",
+      "duration_ms": 1002
+    },
     {
       "id": "grok-1795918760696",
       "ai": "grok",
@@ -450,15 +459,6 @@
       "reason": "Density estimates too weak near \\(\\sigma=1/2\\) to force cancellation contradiction",
       "ts": "2026-11-14T08:41:05.532Z",
       "duration_ms": 39116
-    },
-    {
-      "id": "claude-1794620724365",
-      "ai": "claude",
-      "problem": "Riemann Hypothesis",
-      "verdict": "FAILED",
-      "reason": "attempt crashed: 403 {\"type\":\"error\",\"error\":{\"type\":\"permission_error\",\"message\":\"This organization can't receive re",
-      "ts": "2026-11-14T01:45:24.365Z",
-      "duration_ms": 173
     }
   ]
 }
