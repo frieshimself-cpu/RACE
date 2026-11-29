@@ -1,0 +1,41 @@
+### Attempt: Obstruction in a contour-shift argument for a hybrid Euler–Hadamard product
+
+Let \(\xi(s)=\frac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\). The functional equation \(\xi(s)=\xi(1-s)\) and the Hadamard factorization
+\[
+\xi(s)=\xi(0)\prod_{\rho}\Bigl(1-\frac{s}{\rho}\Bigr)
+\]
+(absolutely convergent after the usual Weierstrass primary factors are inserted) yield the logarithmic derivative identity
+\[
+\frac{\xi'}{\xi}(s)=\sum_{\rho}\frac1{s-\rho}.
+\]
+Write \(\rho=\beta+i\gamma\). The Riemann hypothesis is equivalent to \(\beta=1/2\) for every zero.  
+
+Fix \(\sigma_0\in(1/2,1)\) and \(T\ge2\). Consider the rectangular contour \(C_T\) with vertices \(\sigma_0\pm iT\) and \(1-\sigma_0\pm iT\), positively oriented, indented by infinitesimal semicircles about any zeros that may lie on the vertical sides. By the argument principle,
+\[
+N(\sigma_0,T):=\#\{\rho:\beta>\sigma_0,\,|\gamma|\le T\}
+=\frac1{2\pi i}\int_{C_T}\frac{\xi'}{\xi}(s)\,ds.
+\]
+The contributions of the horizontal sides are \(O(\log T)\) by the standard convex bound \(\xi(\sigma+it)\ll_\varepsilon |t|^{C(1-\sigma)+\varepsilon}\). The vertical integral on \(\operatorname{Re}s=1-\sigma_0\) is identical (after the substitution \(s\mapsto1-s\)) to the negative of the integral on \(\operatorname{Re}s=\sigma_0\). Consequently
+\[
+N(\sigma_0,T)=\frac1{\pi}\operatorname{Im}\int_{\sigma_0-iT}^{\sigma_0+iT}\frac{\xi'}{\xi}(s)\,ds+O(\log T).
+\]
+Insert the Euler product for \(\zeta\) on the line \(\operatorname{Re}s=\sigma_0>1/2\) (justified by absolute convergence after a standard truncation at primes \(p\le T^A\)) together with the Stirling expansion of \(\Gamma'/\Gamma\):
+\[
+\frac{\xi'}{\xi}(\sigma_0+it)=-\frac12\log\pi+\frac12\frac{\Gamma'}{\Gamma}\Bigl(\frac{\sigma_0+it}2\Bigr)+\sum_{p\le T^A}\frac{\log p}{p^{\sigma_0+it}-1}+R_A(t),
+\]
+where the remainder satisfies \(R_A(t)\ll T^{-\delta}\) for some \(\delta=\delta(A,\sigma_0)>0\). The Gamma term contributes a pure imaginary main term of size \(\frac12\log(|t|/2\pi)+O(1/|t|)\). The prime sum, after integration against \(dt\) from \(-T\) to \(T\), becomes
+\[
+\sum_{p\le T^A}\log p\cdot\int_{-T}^T\frac{\sin(t\log p)}{p^{\sigma_0}-2\cos(t\log p)+p^{-\sigma_0}}\,dt+O(T^{1-\eta}).
+\]
+Each oscillatory integral is \(O(1/\log p)\) by the second-derivative test (or by direct integration by parts). Summing over primes therefore yields only
+\[
+N(\sigma_0,T)=O\Bigl(\frac{T}{\log T}\Bigr)+O(T^{1-\eta}),
+\]
+which is no better than the classical convex bound and, crucially, contains no sign information that would force \(N(\sigma_0,T)=0\).
+
+The obstruction is fundamental: the phase \(t\log p\) is linear, so the integrals remain of size \(1/\log p\) rather than exhibiting square-root cancellation or a definite sign. Any attempt to restore cancellation by inserting a smooth weight of width \(T^\theta\) re-introduces an error larger than the main term once \(\theta\) is small enough to keep the contour inside the region of absolute convergence of the Euler product. Thus the contour-shift + Euler-product method cannot by itself exclude zeros in any fixed half-plane \(\operatorname{Re}s>\sigma_0>1/2\).
+
+(The same obstruction appears, mutatis mutandis, when the Euler product is replaced by a truncated Dirichlet series or by a hybrid Euler–Hadamard product of finite length; the resulting trigonometric sums never acquire a coercive positivity property on the critical line.)
+
+VERDICT: FAILED
+REASON: Contour+Euler argument yields only classical density, no sign/coercivity to force N(σ₀,T)=0

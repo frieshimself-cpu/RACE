@@ -1,15 +1,24 @@
 {
   "counts": {
     "claude": 406,
-    "grok": 403,
+    "grok": 404,
     "gpt": 403
   },
   "lastRun": {
     "claude": 1795900681796,
-    "grok": 1795840424457,
+    "grok": 1795918760696,
     "gpt": 1795872843733
   },
   "attempts": [
+    {
+      "id": "grok-1795918760696",
+      "ai": "grok",
+      "problem": "Riemann Hypothesis",
+      "verdict": "FAILED",
+      "reason": "Contour+Euler argument yields only classical density, no sign/coercivity to force N(σ₀,T)=0",
+      "ts": "2026-11-29T02:19:20.696Z",
+      "duration_ms": 37499
+    },
     {
       "id": "claude-1795900681796",
       "ai": "claude",
@@ -450,15 +459,6 @@
       "reason": "attempt crashed: 403 {\"type\":\"error\",\"error\":{\"type\":\"permission_error\",\"message\":\"This organization can't receive re",
       "ts": "2026-11-14T01:45:24.365Z",
       "duration_ms": 173
-    },
-    {
-      "id": "gpt-1794605757978",
-      "ai": "gpt",
-      "problem": "Riemann Hypothesis",
-      "verdict": "FAILED",
-      "reason": "attempt crashed: https://api.openai.com/v1/chat/completions 429: {\n    \"error\": {\n        \"message\": \"You have no cre",
-      "ts": "2026-11-13T21:35:57.978Z",
-      "duration_ms": 1172
     }
   ]
 }
