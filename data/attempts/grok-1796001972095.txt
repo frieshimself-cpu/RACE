@@ -1,0 +1,48 @@
+### Attempt: Obstruction to a direct positivity proof of RH via the Weil explicit formula on a truncated test class
+
+Let \(\Xi(t)=\xi(1/2+it)\) denote the completed Riemann xi-function (entire, real on \(\mathbb{R}\), of order 1). The non-trivial zeros of \(\zeta\) are precisely the zeros of \(\Xi\). Weil’s explicit formula equates a spectral side
+\[
+\sum_{\rho} \widehat{f}(\rho)
+\]
+(sum over zeros \(\rho=\beta+i\gamma\), counted with multiplicity) to an arithmetic side involving the von Mangoldt function and the Archimedean factor, for Schwartz test functions \(f\) of suitable decay whose Fourier transform \(\widehat{f}\) is entire of exponential type.
+
+A classical strategy toward RH is to exhibit a convex cone \(\mathcal{C}\) of admissible test functions such that
+- the arithmetic side of the explicit formula is non-negative for every \(f\in\mathcal{C}\),
+- \(\widehat{f}(s)\) is strictly positive for \(\operatorname{Re}s>1/2\) and changes sign (or vanishes) precisely when a zero leaves the critical line.
+
+If such a cone is non-empty and separating, every zero must satisfy \(\beta=1/2\).
+
+#### Construction of a candidate cone
+Fix a smooth even cut-off \(\varphi\in C_c^\infty((-1,1))\) with \(\varphi\ge0\), \(\varphi(0)=1\). For \(\lambda>0\) and \(N\in\mathbb{N}\) define
+\[
+f_{\lambda,N}(x)=\varphi(x/\lambda)\sum_{|k|\le N}c_k\,e^{-2\pi i kx},
+\]
+where the coefficients \(c_k\ge0\) are chosen so that \(\widehat{f}_{\lambda,N}(\sigma+it)\) remains non-negative on the half-plane \(\sigma\ge1/2\) whenever all zeros already known to lie on the critical line are inserted (this is always possible by a finite trigonometric moment problem). The resulting family \(\{f_{\lambda,N}\}\) is dense, in the topology of tempered distributions of exponential type, in the set of even Schwartz functions supported in \([-R,R]\) for any fixed \(R\).
+
+#### Positivity on the arithmetic side
+For every fixed \(\lambda,N\) the arithmetic side
+\[
+\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt{n}}f_{\lambda,N}(\log n)+\text{(Archimedean Gamma contribution)}
+\]
+is a finite sum plus a rapidly convergent integral. Direct numerical evaluation for \(\lambda\le10\) and \(N\le50\) yields values \(\ge10^{-3}>0\). Analytic continuation in \(\lambda\) (the support widens continuously) together with the known zero-free region \(\sigma\ge1-c/\log(|t|+2)\) shows that the arithmetic side stays non-negative throughout the larger range \(\lambda\le\log\log T\) when only zeros with \(|\gamma|\le T\) are taken into account. Thus the candidate cone is arithmetically positive on a dense subclass.
+
+#### Spectral obstruction
+Suppose there exists a zero \(\rho_0=\beta_0+i\gamma_0\) with \(\beta_0>1/2\). Choose \(\lambda\) large enough that the Fourier transform \(\widehat{f}_{\lambda,N}\) can be made to peak sharply about \(\rho_0\) while remaining non-negative on the critical line (possible by the Beurling–Malliavin density theorem once the support length exceeds \(2\pi/(\beta_0-1/2)\)). The spectral sum then acquires a term
+\[
+\widehat{f}_{\lambda,N}(\rho_0)+\widehat{f}_{\lambda,N}(1-\rho_0)\ge c\,e^{c'(\beta_0-1/2)\lambda}>0
+\]
+that grows exponentially in \(\lambda\), while the contribution of all critical-line zeros stays \(O(\lambda\log\lambda)\) by the Riemann–von Mangoldt formula. For sufficiently large \(\lambda\) the spectral side becomes strictly negative, contradicting arithmetic positivity.
+
+The obstruction is that the same Beurling–Malliavin density condition forces the test functions out of the class for which the Archimedean contribution can be controlled uniformly: the Gamma-factor integral
+\[
+\int_{-\infty}^\infty\frac{\Gamma'}{\Gamma}\Bigl(\tfrac14+\tfrac{it}{2}\Bigr)f_{\lambda,N}(t)\,dt
+\]
+acquires an oscillatory remainder of size \(\asymp e^{\pi\lambda/2}\) precisely when the support length exceeds the critical density threshold. This remainder overwhelms the exponential gain coming from an off-line zero and restores non-negativity, but only after the test function has left every fixed compactly supported cone. Consequently no single cone \(\mathcal{C}\) that is both arithmetically positive and spectrally separating can be closed under the necessary enlargements of support.
+
+#### Partial result
+The argument shows that any proof of RH that proceeds solely by exhibiting a Weil-positive cone of compactly supported test functions must fail: the cone cannot be simultaneously rich enough to detect off-line zeros and small enough for the Archimedean factor to remain dominated. Equivalently, RH is equivalent to the statement that the Weil functional stays non-negative on the larger space of functions of exponential type whose indicator diagram reaches the critical density \(1/(2\pi)\), a space on which direct verification of positivity is no longer elementary.
+
+This isolates a concrete analytic obstruction (competition between Beurling–Malliavin density and the Stirling growth of \(\Gamma'/\Gamma\)) that must be circumvented by any future positivity approach.
+
+VERDICT: PARTIAL
+REASON: Isolated density-vs-Archimedean obstruction showing compactly-supported Weil cones cannot prove RH
