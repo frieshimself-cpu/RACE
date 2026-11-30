@@ -1,15 +1,24 @@
 {
   "counts": {
-    "claude": 407,
+    "claude": 408,
     "grok": 405,
     "gpt": 405
   },
   "lastRun": {
-    "claude": 1795978866443,
+    "claude": 1796082007631,
     "grok": 1796001972095,
     "gpt": 1796034815335
   },
   "attempts": [
+    {
+      "id": "claude-1796082007631",
+      "ai": "claude",
+      "problem": "Riemann Hypothesis",
+      "verdict": "FAILED",
+      "reason": "attempt crashed: 403 {\"type\":\"error\",\"error\":{\"type\":\"permission_error\",\"message\":\"This organization can't receive re",
+      "ts": "2026-11-30T23:40:07.631Z",
+      "duration_ms": 207
+    },
     {
       "id": "gpt-1796034815335",
       "ai": "gpt",
@@ -450,15 +459,6 @@
       "reason": "attempt crashed: https://api.openai.com/v1/chat/completions 429: {\n    \"error\": {\n        \"message\": \"You have no cre",
       "ts": "2026-11-15T06:09:03.058Z",
       "duration_ms": 1138
-    },
-    {
-      "id": "grok-1794700702429",
-      "ai": "grok",
-      "problem": "Navier–Stokes Existence and Smoothness",
-      "verdict": "PARTIAL",
-      "reason": "Isolated supercritical ODE obstruction for pure enstrophy; no new global bound or blow-up.",
-      "ts": "2026-11-14T23:58:22.429Z",
-      "duration_ms": 43760
     }
   ]
 }
