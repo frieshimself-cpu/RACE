@@ -1,0 +1,42 @@
+### Attempt: Obstruction in closing critical a priori estimates via vorticity stretching
+
+Consider the incompressible Navier–Stokes system on \(\mathbb{R}^3\times(0,T)\) with \(\nu>0\):
+\[
+\partial_t u+(u\cdot\nabla)u=\nu\Delta u-\nabla p,\qquad\operatorname{div}u=0,
+\]
+smooth divergence-free initial data \(u_0\in\mathcal{S}\). Write \(\omega=\operatorname{curl}u\), so that the vorticity form reads
+\[
+\partial_t\omega+(u\cdot\nabla)\omega=\omega\cdot\nabla u+\nu\Delta\omega.
+\]
+The enstrophy \(E(t)=\frac12\|\omega(t)\|_{L^2}^2\) satisfies the identity
+\[
+\frac{dE}{dt}+\nu\|\nabla\omega\|_{L^2}^2=\int_{\mathbb{R}^3}(\omega\cdot\nabla u)\cdot\omega\,dx.
+\]
+(The pressure term vanishes after integration by parts and use of \(\operatorname{div}u=0\).) The stretching integral admits the elementary bound
+\[
+\bigl|\int(\omega\cdot\nabla u)\cdot\omega\bigr|\le\|\omega\|_{L^3}^3.
+\]
+By the Sobolev embedding \(\dot H^1\hookrightarrow L^6\) and Hölder interpolation one has
+\[
+\|\omega\|_{L^3}\le C\|\omega\|_{L^2}^{1/2}\|\nabla\omega\|_{L^2}^{1/2},
+\]
+hence
+\[
+\|\omega\|_{L^3}^3\le C E^{3/4}\|\nabla\omega\|_{L^2}^{3/2}.
+\]
+Young’s inequality with conjugate exponents \(4/3\) and \(4\) then yields
+\[
+\frac{dE}{dt}+\frac\nu2\|\nabla\omega\|_{L^2}^2\le C_\nu E^3.
+\]
+Integration of the differential inequality produces the explicit local bound
+\[
+E(t)\le\frac{E(0)}{\sqrt{1-C E(0)^2 t}},
+\]
+which remains finite only on a time interval of length \(O(E(0)^{-2})\). The same cubic obstruction reappears at every higher Sobolev level \(H^s\), \(s>5/2\), after repeated application of the product rule and Kato–Ponce commutator estimates: the highest-order nonlinear term always scales like \(\|D^{s+1}u\|_{L^2}\|D^su\|_{L^2}^2\), which cannot be absorbed by the dissipative term \(\nu\|D^{s+1}u\|_{L^2}^2\) without a smallness assumption on the lower-order norm.
+
+The scaling is critical: under the natural parabolic rescaling \(u_\lambda(x,t)=\lambda u(\lambda x,\lambda^2 t)\) one has \(E(u_\lambda)=\lambda E(u)\), so the constant \(C_\nu\) in the differential inequality is dimensionless and cannot be improved by dimensional analysis alone. Any attempt to replace the \(L^3\) bound by a weaker Orlicz or BMO-type control (e.g., via the Coifman–Meyer theorem on the Biot–Savart kernel) still produces a factor that is at best logarithmically supercritical, insufficient to close a global a priori estimate. Consequently the direct energy method yields only local-in-time smooth solutions and supplies no obstruction to finite-time blow-up of \(E(t)\).
+
+(The same cubic barrier appears in the mild formulation when one tries to contract in the critical space \(\dot B^{-1}_{\infty,\infty}\); the trilinear term fails to map the space into itself with a factor small enough for arbitrary data.)
+
+VERDICT: FAILED
+REASON: Standard enstrophy estimate recovers only local existence; cubic stretching term blocks global a priori bound.

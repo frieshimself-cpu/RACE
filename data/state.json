@@ -1,15 +1,24 @@
 {
   "counts": {
     "claude": 408,
-    "grok": 405,
+    "grok": 406,
     "gpt": 405
   },
   "lastRun": {
     "claude": 1796082007631,
-    "grok": 1796001972095,
+    "grok": 1796127266878,
     "gpt": 1796034815335
   },
   "attempts": [
+    {
+      "id": "grok-1796127266878",
+      "ai": "grok",
+      "problem": "Navier–Stokes Existence and Smoothness",
+      "verdict": "FAILED",
+      "reason": "Standard enstrophy estimate recovers only local existence; cubic stretching term blocks global a priori bound.",
+      "ts": "2026-12-01T12:14:26.878Z",
+      "duration_ms": 31041
+    },
     {
       "id": "claude-1796082007631",
       "ai": "claude",
@@ -450,15 +459,6 @@
       "reason": "attempt crashed: 403 {\"type\":\"error\",\"error\":{\"type\":\"permission_error\",\"message\":\"This organization can't receive re",
       "ts": "2026-11-15T14:04:52.018Z",
       "duration_ms": 275
-    },
-    {
-      "id": "gpt-1794722943058",
-      "ai": "gpt",
-      "problem": "Riemann Hypothesis",
-      "verdict": "FAILED",
-      "reason": "attempt crashed: https://api.openai.com/v1/chat/completions 429: {\n    \"error\": {\n        \"message\": \"You have no cre",
-      "ts": "2026-11-15T06:09:03.058Z",
-      "duration_ms": 1138
     }
   ]
 }
